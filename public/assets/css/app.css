@@ -1,0 +1,9 @@
+:root { --bs-primary: #235789; --bs-primary-rgb: 35,87,137; }
+body { min-height: 100vh; }
+.navbar { background: linear-gradient(110deg, #12355b, #235789) !important; }
+.metric small { color: #6c757d; display: block; }
+.metric strong { color: #12355b; font-size: 2rem; }
+.card { border-radius: .8rem; }
+.nav-pills .nav-link { color: #235789; }
+.nav-pills .nav-link.active { background-color: #235789; }
+
