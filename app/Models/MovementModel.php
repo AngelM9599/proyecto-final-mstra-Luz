@@ -6,7 +6,8 @@ final class MovementModel {
         $db=Database::connection(); $db->beginTransaction();
         try {
             $qty=(int)$m['cantidad']; if ($qty <= 0) throw new \DomainException('Cantidad inválida');
-            $tipo=$m['tipo']; $product=(int)$m['producto_id']; $origin=$m['almacen_origen_id'] ? (int)$m['almacen_origen_id'] : null; $dest=$m['almacen_destino_id'] ? (int)$m['almacen_destino_id'] : null;
+            $tipo=$m['tipo']; if(!in_array($tipo,['entrada','salida','transferencia'],true)) throw new \DomainException('Tipo de movimiento inválido'); $product=(int)$m['producto_id']; $origin=($m['almacen_origen_id'] ?? null) ? (int)$m['almacen_origen_id'] : null; $dest=($m['almacen_destino_id'] ?? null) ? (int)$m['almacen_destino_id'] : null;
+            if($tipo==='salida' && !$origin){$pick=$db->prepare('SELECT almacen_id FROM existencias WHERE producto_id=? AND cantidad>=? ORDER BY cantidad DESC LIMIT 1');$pick->execute([$product,$qty]);$origin=$pick->fetchColumn() ?: null;}
             if ($tipo !== 'entrada' && (!$origin || !$this->adjust($product,$origin,-$qty))) throw new \DomainException('Existencias insuficientes');
             if ($tipo !== 'salida') $this->adjust($product,$dest,$qty);
             $s=$db->prepare('INSERT INTO movimientos(tipo,producto_id,almacen_origen_id,almacen_destino_id,cantidad,usuario_id) VALUES(?,?,?,?,?,?)'); $s->execute([$tipo,$product,$origin,$dest,$qty,$userId]);
