@@ -5,7 +5,7 @@ CREATE TABLE roles (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(50) NOT NU
 CREATE TABLE usuarios (
   id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(100) NOT NULL, email VARCHAR(120) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL, rol_id INT NOT NULL, reset_token VARCHAR(100) NULL,
-  reset_expira DATETIME NULL, activo TINYINT(1) NOT NULL DEFAULT 1,
+  reset_expira DATETIME NULL, recuperacion_habilitada TINYINT(1) NOT NULL DEFAULT 0, activo TINYINT(1) NOT NULL DEFAULT 1,
   FOREIGN KEY (rol_id) REFERENCES roles(id)
 );
 CREATE TABLE categorias (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(80) NOT NULL UNIQUE, descripcion VARCHAR(255) NULL);
@@ -25,5 +25,7 @@ CREATE TABLE movimientos (
   FOREIGN KEY(producto_id) REFERENCES productos(id), FOREIGN KEY(usuario_id) REFERENCES usuarios(id)
 );
 INSERT INTO roles (nombre, permisos) VALUES
-('Administrador', JSON_ARRAY('*')), ('Operador', JSON_ARRAY('productos.ver','movimientos.crear'));
+('Administrador', JSON_ARRAY('*')),
+('Supervisor', JSON_ARRAY('productos.ver','movimientos.ver','movimientos.crear','reportes.exportar')),
+('Trabajador', JSON_ARRAY('productos.ver','movimientos.ver','movimientos.crear'));
 
