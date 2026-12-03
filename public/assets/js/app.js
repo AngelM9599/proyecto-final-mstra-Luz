@@ -1,5 +1,6 @@
 const api = async (path, options = {}) => {
-  const response = await fetch(`/api${path}`, { headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }, ...options });
+  const headers = options.body instanceof FormData ? (options.headers || {}) : { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  const response = await fetch(`/api${path}`, { ...options, headers });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || 'No fue posible completar la operación');
   return data;
@@ -25,5 +26,7 @@ document.querySelector('#login-form').addEventListener('submit', async event => 
 document.querySelector('#product-form').addEventListener('submit', async event => { event.preventDefault(); try { await api('/catalogos?resource=productos', { method:'POST', body:JSON.stringify(formData(event.currentTarget)) }); event.currentTarget.reset(); notice('Producto guardado'); loadDashboard(); } catch (error) { notice(error.message,'danger'); } });
 document.querySelector('#movement-form').addEventListener('submit', async event => { event.preventDefault(); try { await api('/movimientos', { method:'POST', body:JSON.stringify(formData(event.currentTarget)) }); event.currentTarget.reset(); notice('Movimiento registrado'); loadDashboard(); } catch (error) { notice(error.message,'danger'); } });
 document.querySelector('#load-files').onclick = async () => { try { const files = await api('/ftp'); document.querySelector('#files-list').innerHTML = files.data.map(file => `<li class="list-group-item">${file}</li>`).join('') || '<li class="list-group-item">No hay archivos</li>'; } catch (error) { notice(error.message,'danger'); } };
+document.querySelector('#upload-form').addEventListener('submit', async event => { event.preventDefault(); try { await api('/ftp', { method:'POST', body:new FormData(event.currentTarget) }); event.currentTarget.reset(); notice('Archivo subido'); document.querySelector('#load-files').click(); } catch (error) { notice(error.message,'danger'); } });
+document.querySelector('#folder-form').addEventListener('submit', async event => { event.preventDefault(); try { await api('/ftp/directorios', { method:'POST', body:JSON.stringify(formData(event.currentTarget)) }); event.currentTarget.reset(); notice('Carpeta creada'); document.querySelector('#load-files').click(); } catch (error) { notice(error.message,'danger'); } });
 document.querySelectorAll('#tabs button').forEach(button => button.onclick = () => { document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active')); document.querySelectorAll('.panel').forEach(p => p.hidden = true); button.classList.add('active'); document.querySelector(`#${button.dataset.view}`).hidden = false; });
 
