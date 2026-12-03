@@ -12,7 +12,7 @@ final class Auth {
         $stmt = Database::connection()->prepare('SELECT u.id,u.nombre,u.email,u.password_hash,r.nombre rol,r.permisos FROM usuarios u JOIN roles r ON r.id=u.rol_id WHERE u.email=? AND u.activo=1');
         $stmt->execute([$email]); $user = $stmt->fetch(\PDO::FETCH_ASSOC);
         if (!$user || !password_verify($password, $user['password_hash'])) return null;
-        unset($user['password_hash']); $_SESSION['user'] = $user; return $user;
+        unset($user['password_hash']); session_regenerate_id(true); $_SESSION['user'] = $user; return $user;
     }
     private static function deny(int $status, string $error): never { http_response_code($status); header('Content-Type: application/json'); echo json_encode(['error'=>$error]); exit; }
 }
