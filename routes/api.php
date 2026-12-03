@@ -5,6 +5,6 @@ return function(Router $r): void {
  $r->add('POST','/api/password/request',[AuthController::class,'resetRequest']); $r->add('POST','/api/password/reset',[AuthController::class,'resetPassword']);
  $r->add('GET','/api/catalogos',[CatalogController::class,'index']); $r->add('POST','/api/catalogos',[CatalogController::class,'save']); $r->add('DELETE','/api/catalogos',[CatalogController::class,'remove']);
  $r->add('GET','/api/movimientos',[MovementController::class,'index']); $r->add('POST','/api/movimientos',[MovementController::class,'create']);
- $r->add('GET','/api/reportes',[ReportController::class,'export']); $r->add('GET','/api/ftp',[FtpController::class,'list']); $r->add('DELETE','/api/ftp',[FtpController::class,'remove']);
+ $r->add('GET','/api/reportes',[ReportController::class,'export']); $r->add('GET','/api/ftp',[FtpController::class,'list']); $r->add('POST','/api/ftp',[FtpController::class,'upload']); $r->add('DELETE','/api/ftp',[FtpController::class,'remove']); $r->add('POST','/api/ftp/directorios',[FtpController::class,'makeDirectory']); $r->add('DELETE','/api/ftp/directorios',[FtpController::class,'removeDirectory']);
 };
 
