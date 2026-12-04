@@ -8,5 +8,11 @@ return function(Router $r): void {
  $r->add('GET','/api/reportes',[ReportController::class,'export']); $r->add('GET','/api/ftp',[FtpController::class,'list']); $r->add('POST','/api/ftp',[FtpController::class,'upload']); $r->add('DELETE','/api/ftp',[FtpController::class,'remove']); $r->add('POST','/api/ftp/directorios',[FtpController::class,'makeDirectory']); $r->add('DELETE','/api/ftp/directorios',[FtpController::class,'removeDirectory']);
  $r->add('GET','/api/admin/roles',[AdminController::class,'roles']); $r->add('GET','/api/admin/usuarios',[AdminController::class,'users']); $r->add('POST','/api/admin/usuarios',[AdminController::class,'saveUser']);
  $r->add('GET','/api/existencias',[StockController::class,'byProduct']);
+ $r->add('GET','/api/recordarme',[AuthController::class,'remembered']);
+ $r->add('GET','/api/ftp/descargar',[FtpController::class,'download']);
+ $r->add('POST','/api/admin/roles',[AdminController::class,'saveRole']);
+ $r->add('DELETE','/api/admin/roles',[AdminController::class,'removeRole']);
+ $r->add('DELETE','/api/admin/usuarios',[AdminController::class,'removeUser']);
+ $r->add('POST','/api/correo/recordar',[AuthController::class,'remindEmail']);
 };
 
