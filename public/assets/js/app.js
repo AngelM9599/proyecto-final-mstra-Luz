@@ -181,7 +181,7 @@ api('/recordarme').then(result=>{if(result.email && !q('#login-form').elements.e
 const folder=()=>q('#ftp-path').value.trim()||'.';
 const remotePath=name=>folder()==='.'?name:folder()+'/'+name;
 async function listFiles(){
-    const select=q('#ftp-item').elements.item;
+    const select=q('#ftp-item').elements.namedItem('item');
     select.replaceChildren(new Option('Selecciona un elemento',''));
     q('#files-list').replaceChildren();
     const result=await api('/ftp?path='+encodeURIComponent(folder()));
@@ -189,10 +189,10 @@ async function listFiles(){
     q('#files-list').innerHTML=result.data.map(name=>'<li>'+esc(name)+'</li>').join('');
 }
 q('#load-files').onclick=()=>listFiles().catch(e=>toast(e.message,'danger'));
-q('#ftp-path').oninput=()=>{q('#ftp-item').elements.item.replaceChildren();q('#files-list').replaceChildren()};
+q('#ftp-path').oninput=()=>{q('#ftp-item').elements.namedItem('item').replaceChildren();q('#files-list').replaceChildren()};
 q('#ftp-item').onsubmit=async e=>{
     e.preventDefault();
-    const path=remotePath(e.target.elements.item.value), action=e.submitter.value;
+    const path=remotePath(e.target.elements.namedItem('item').value), action=e.submitter.value;
     if(action==='download'){location.assign('/api/ftp/descargar?path='+encodeURIComponent(path)); return}
     if(!confirm('¿Eliminar '+path+'?'))return;
     try {await api(action==='delete'?'/ftp':'/ftp/directorios',{method:'DELETE',body:JSON.stringify({path})});await listFiles()}
