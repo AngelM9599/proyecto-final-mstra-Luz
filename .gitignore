@@ -3,4 +3,6 @@
 !/storage/uploads/.gitkeep
 *.log
 .phpunit.result.cache
+/storage/*before-merge.json
+/tests/__pycache__/
 
