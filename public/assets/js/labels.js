@@ -1,0 +1,4 @@
+const labels={'#product-form input[name="nombre"]':'Nombre del producto','#product-category':'Categoria del producto','#product-form input[name="precio"]':'Precio de venta','#product-form input[name="stock_minimo"]':'Stock minimo permitido','#movement-type':'Tipo de movimiento','#movement-product':'Producto','#movement-origin':'Almacen de origen','#movement-destination':'Almacen de entrada','#movement-form input[name="cantidad"]':'Cantidad de unidades'};for(const[s,t]of Object.entries(labels)){const e=document.querySelector(s);if(e){const l=document.createElement('label');l.textContent=t;l.style.cssText='font-size:.8rem;font-weight:bold;color:#5f7289;margin-top:.15rem';e.before(l)}}
+const stockStyle = document.createElement('style');
+stockStyle.textContent = '.stock-low{color:#b71c1c;font-weight:700;background:#ffebee}.stock-ok,#movement-total{font-weight:700;color:#16734a}';
+document.head.append(stockStyle);
